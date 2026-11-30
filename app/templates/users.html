@@ -611,6 +611,17 @@ main {
   .permission-add-form button {
     width: 100%;
   }
+
+  .permission-modal-backdrop {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 20px 14px;
+  }
+
+  .permission-modal-card {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
 }
 
 /* ===== Footer ===== */
@@ -624,38 +635,88 @@ main {
 
 /* ===== Responsive ===== */
 @media (max-width: 760px) {
-  main { padding: 36px 18px 64px; }
-  .page-head h1 { font-size: 34px; }
-  .page-overview { gap: 10px; margin-bottom: 34px; }
+  main { padding: 28px 18px 48px; }
+  .page-head { margin-bottom: 24px; }
+  .page-head h1 { font-size: 32px; }
+  .page-overview { gap: 10px; margin-bottom: 28px; }
   .overview-card { padding: 14px; }
   .overview-value { font-size: 28px; }
-  .users-toolbar { display: block; }
-  .users-filters { margin-top: 16px; width: 100%; }
+  .users-toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .users-filters { margin-top: 0; width: 100%; }
   .add-user-form { grid-template-columns: 1fr 1fr; }
   .add-user-form label { grid-column: span 1; }
-  .add-user-form .form-actions { grid-column: span 2; }
+  .add-user-form .form-actions {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .add-user-form input,
+  .add-user-form select,
+  .users-filters input,
+  .users-filters select { min-height: 44px; }
+  .add-user-form .form-actions .btn { width: 100%; min-height: 44px; }
   .users-table thead { display: none; }
   .users-table, .users-table tbody, .users-table tr, .users-table td {
     display: block;
     width: 100%;
   }
+  .users-table { border: 0; background: transparent; }
+  .users-table tbody td:nth-child(n) { width: 100%; }
   .users-table tbody tr {
-    border-bottom: 1px solid var(--line-strong);
-    padding: 14px 0;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.06);
   }
   .users-table tbody td {
     border-bottom: none;
-    padding: 4px 0;
+    padding: 7px 0;
+    text-align: left;
   }
-  .users-table tbody tr { padding: 16px; background: var(--white); }
+  .users-table tbody tr { background: var(--white); }
   .users-table tbody tr:hover { background: var(--white); }
-  .users-table tbody td:first-child { padding-bottom: 10px; }
+  .users-table tbody td:first-child {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+  }
+  .users-table tbody td[data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .users-table tbody td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 34%;
+    color: var(--steel-dark);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .user-name-text {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
   .row-actions { justify-content: flex-start; margin-top: 8px; }
   .row-actions .btn { flex: 1; min-width: 0; }
+  .permissions-menu { text-align: right; }
+  .permissions-menu-button { margin-left: auto; }
+  .permission-item { align-items: flex-start; }
+  .permission-name { min-width: 0; overflow-wrap: anywhere; }
+  .permission-item .btn { min-height: 44px; }
 }
 
 @media (max-width: 520px) {
-  .page-overview { grid-template-columns: 1fr; }
+  main { padding: 24px 14px 40px; }
+  .page-head h1 { font-size: 30px; }
+  .page-overview { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+  .overview-card { padding: 12px 14px; }
+  .overview-value { font-size: 26px; }
+  .add-user { padding-top: 22px; margin-bottom: 40px; }
   .users-filters { flex-direction: column; }
   .add-user-form { grid-template-columns: 1fr; }
   .add-user-form label { grid-column: span 1; }
@@ -666,11 +727,19 @@ main {
     gap: 10px;
   }
   .row-actions .btn {
+    display: flex;
+    align-items: center;
     width: 100%;
     padding: 11px 8px;
     white-space: normal;
     line-height: 1.2;
+    min-height: 44px;
+    justify-content: center;
   }
+  .permission-modal-card { padding: 18px 16px; }
+  .permission-modal-head h3 { font-size: 24px; }
+  .permission-add-form select,
+  .permission-add-form button { min-height: 44px; }
 }
 /* Shared public-site header */
 .site-header {
@@ -707,6 +776,13 @@ main {
 @media (max-width: 640px) {
   .header-inner { min-height: 88px; padding: 20px; }
   .wordmark { width: min(230px, 100%); }
+}
+
+@media (max-width: 420px) {
+  main { padding-right: 12px; padding-left: 12px; }
+  .header-inner { min-height: 72px; padding: 16px 14px; }
+  .wordmark { width: min(200px, 100%); }
+  .page-back { min-height: 44px; padding-right: 12px; padding-left: 10px; }
 }
 </style>
 </head>
@@ -817,8 +893,8 @@ main {
               <span class="user-name-text">{{ u.name }}</span>
             </div>
           </td>
-          <td class="user-role">{{ u.role.replace('_', ' ') }}</td>
-          <td>
+          <td class="user-role" data-label="الدور">{{ u.role.replace('_', ' ') }}</td>
+          <td data-label="الحالة">
             <span class="status-cell">
               <span class="status-dot {{ 'is-active' if u.is_active else '' }}"></span>
               <span class="status-text">{{ 'نشط' if u.is_active else 'غير نشط' }}</span>

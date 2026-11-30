@@ -1656,11 +1656,12 @@
 
     @media (max-width: 600px) {
       main {
-        padding: 28px 16px 64px;
+        padding: 24px 16px 48px;
       }
 
       .page-head {
-        gap: 16px;
+        gap: 14px;
+        margin-bottom: 28px;
       }
 
       .page-head>div,
@@ -1671,19 +1672,97 @@
         min-width: 0;
       }
 
+      .page-top-row {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .back-link {
+        min-height: 44px;
+        margin-bottom: 0;
+      }
+
       .editable-cell,
       .category-head h2 {
         white-space: normal;
         overflow-wrap: anywhere;
       }
 
+      .project-details .project-detail {
+        min-height: 84px;
+        padding: 14px 16px;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(62, 84, 104, 0.14);
+      }
+
+      .project-details .project-detail:last-child {
+        border-bottom: none;
+      }
+
+      .project-detail-value {
+        font-size: 16px;
+      }
+
+      .project-details-edit-actions {
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .project-details-edit-actions > .btn,
+      .project-details-edit-buttons {
+        width: 100%;
+      }
+
+      .project-details-edit-buttons .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
       .category-edit-actions {
         width: 100%;
       }
 
-      .category-edit-actions .btn {
+      .category-edit-actions > .btn {
+        width: 100%;
         max-width: 100%;
+        min-height: 44px;
+        justify-content: center;
         white-space: normal;
+      }
+
+      .category-edit-actions .edit-mode-buttons {
+        width: 100%;
+      }
+
+      .category-edit-actions .edit-mode-buttons .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .category-block {
+        margin-bottom: 24px;
+        padding: 14px;
+        border-radius: 6px;
+      }
+
+      .category-head {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .category-head h2 {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .category-head-actions {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .category-head-actions .btn {
+        min-height: 40px;
       }
 
       .inline-add-item-row {
@@ -1711,6 +1790,63 @@
         flex: 1;
       }
 
+      .below-categories-row {
+        gap: 24px;
+        margin-top: 32px;
+        padding-top: 24px;
+      }
+
+      .summary-panel,
+      .history-panel,
+      .previous-version-panel {
+        padding: 18px 16px;
+      }
+
+      .previous-version-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .history-compare-controls {
+        align-items: stretch;
+      }
+
+      .history-compare-controls > select,
+      .history-compare-controls > .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+      }
+
+      .summary-line {
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .summary-line > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .accounting-edit-actions .btn {
+        flex: 1;
+        min-height: 44px;
+        justify-content: center;
+      }
+
+      .accounting-editor-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .accounting-editor-row input,
+      .accounting-editor-row select {
+        min-height: 42px;
+      }
+
+      .accounting-editor-row button {
+        min-height: 40px;
+      }
+
       .items-table thead {
         display: none;
       }
@@ -1729,34 +1865,113 @@
       }
 
       .items-table tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100% !important;
         border-bottom: none;
-        padding: 3px 0;
-        text-align: left !important;
+        padding: 5px 0;
+        text-align: right !important;
         min-width: 0 !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
 
       .items-table thead th:first-child,
       .items-table tbody td:first-child {
         min-width: 0;
+        width: 100% !important;
       }
 
       .items-table tbody td[data-label]:not([data-label=""])::before {
         content: attr(data-label);
-        display: inline-block;
-        min-width: 9rem;
-        margin-right: 8px;
+        display: block;
+        flex: 0 0 42%;
+        min-width: 0;
+        margin: 0;
         color: var(--steel-dark);
         font-size: 12px;
         font-weight: 600;
         text-align: right;
+        line-height: 1.4;
+      }
+
+      .items-table tbody td .editable-value {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .items-table tbody td.is-numeric {
+        white-space: normal;
       }
 
       .items-table td.is-actions {
+        justify-content: flex-end;
         padding-top: 8px !important;
+      }
+
+      body.is-edit-mode .inline-edit-trigger {
+        opacity: 1;
       }
 
       .field-row {
         grid-template-columns: 1fr 1fr;
+      }
+
+      .modal-overlay {
+        padding: 24px 12px;
+      }
+
+      .modal {
+        padding: 20px 16px;
+      }
+
+      .modal-actions {
+        flex-wrap: wrap;
+      }
+
+      .modal-actions .btn {
+        flex: 1 1 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
+
+      .site-footer {
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      main {
+        padding: 20px 12px 36px;
+      }
+
+      .header-inner {
+        min-height: 72px;
+        padding: 16px 14px;
+      }
+
+      .wordmark {
+        width: min(200px, 100%);
+      }
+
+      .inline-add-item-row,
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .inline-category-editor {
+        padding: 16px;
+      }
+
+      .modal-overlay {
+        padding: 16px 10px;
+      }
+
+      .modal {
+        padding: 16px 14px;
       }
     }
   </style>
@@ -1824,22 +2039,16 @@
             </div>
           </div>
           <div class="project-detail">
-            <span class="project-detail-label">العقد</span>
-            <h1 class="project-detail-value">{{ extract.contract }}</h1>
-            <input class="project-detail-input" data-header-field="contract" aria-label="العقد"
-              value="{{ extract.contract }}" maxlength="500" required>
-          </div>
-          <div class="project-detail">
             <span class="project-detail-label">رقم الوحدة</span>
-            <span class="project-detail-value">{{ extract.unit_number }}</span>
+            <span class="project-detail-value">{{ extract.unit_number or "—" }}</span>
             <input class="project-detail-input" data-header-field="unit_number" aria-label="رقم الوحدة"
-              value="{{ extract.unit_number }}" maxlength="100" required>
+              value="{{ extract.unit_number or '' }}" maxlength="100">
           </div>
           <div class="project-detail">
             <span class="project-detail-label">نوع العمل</span>
-            <span class="project-detail-value">{{ extract.job_title }}</span>
+            <span class="project-detail-value">{{ extract.job_title or "—" }}</span>
             <input class="project-detail-input" data-header-field="job_title" aria-label="نوع العمل"
-              value="{{ extract.job_title }}" maxlength="500" required>
+              value="{{ extract.job_title or '' }}" maxlength="500">
           </div>
           <div class="project-detail">
             <span class="project-detail-label" id="contractor-header-label">المقاول</span>
@@ -3382,6 +3591,20 @@
         });
         picker.options.replaceChildren();
 
+        const clearOption = document.createElement('button');
+        clearOption.type = 'button';
+        clearOption.className = 'header-code-option';
+        clearOption.role = 'option';
+        clearOption.textContent = 'إزالة الاختيار';
+        clearOption.addEventListener('click', function () {
+          picker.selection.textContent = picker.type === 'projects' ? 'اختر المشروع' : 'اختر المقاول';
+          picker.idInput.value = '';
+          picker.search.value = '';
+          closeHeaderCodePicker(picker);
+          picker.toggle.focus();
+        });
+        picker.options.append(clearOption);
+
         if (!matches.length) {
           const status = document.createElement('div');
           status.className = 'header-code-picker-status';
@@ -3530,13 +3753,10 @@
           headerFields.forEach(function (field) {
             const name = field.dataset.headerField;
             const value = field.value.trim();
-            payload[name] = name === 'project_id' || name === 'contractor_id' ? Number(value) : value;
+            payload[name] = value
+              ? (name === 'project_id' || name === 'contractor_id' ? Number(value) : value)
+              : null;
           });
-          const requiredHeaderFields = ['project_id', 'contract', 'unit_number', 'contractor_id', 'job_title'];
-          if (requiredHeaderFields.some(function (field) { return !payload[field]; })) {
-            showHeaderEditError('برجاء ملء جميع البيانات');
-            return;
-          }
 
           clearHeaderEditError();
           btnSaveHeaderEdit.disabled = true;

@@ -206,12 +206,12 @@ def generate_extract_pdf(extract, project_name, contractor_name, type, categorie
 
     proj_col_width = 9 * cm
     proj_details_data = [
-        [Paragraph(f"{ar(contractor_name or '-')} : {ar('اسم المقاول')}", normal_style), Paragraph(f"{ar(project_name)} : {ar('اسم المشروع')}", normal_style)],
-        [Paragraph(f"{ar(extract.customer_name or '-')} : {ar('اسم العميل')}", normal_style), Paragraph(f"{ar(extract.contract or '-')} : {ar('العقد')}", normal_style)],
-        [Paragraph(f"{ar(extract.job_title)} : {ar('نوع العمل')}", normal_style), Paragraph(f"{ar(extract.unit_number)} : {ar('رقم الوحدة')}", normal_style)],
+        [Paragraph(f"{ar(contractor_name or '-')} : {ar('اسم المقاول')}", normal_style), Paragraph(f"{ar(project_name or '-')} : {ar('اسم المشروع')}", normal_style)],
+        [Paragraph(f"{ar(extract.customer_name or '-')} : {ar('اسم العميل')}", normal_style), Paragraph(f"{ar(extract.unit_number or '-')} : {ar('رقم الوحدة')}", normal_style)],
+        [Paragraph(f"{ar(extract.job_title or '-')} : {ar('نوع العمل')}", normal_style)],
     ]
     if type != "history":
-        proj_details_data.append([Paragraph(f"{ar(extract.approval_date.astimezone(ZoneInfo('Africa/Cairo')).strftime('%Y/%m/%d'))} {ar('تمت الموافقة في')}", normal_style)])
+        proj_details_data[2].append([Paragraph(f"{ar(extract.approval_date.astimezone(ZoneInfo('Africa/Cairo')).strftime('%Y/%m/%d'))} {ar('تمت الموافقة في')}", normal_style)])
 
     proj_details_table = Table(
         proj_details_data,
@@ -424,8 +424,8 @@ def generate_summary_pdf(extracts) -> BytesIO:
         table_data.append([
             Paragraph(f"{row.Extract.total}", cell_style),
             Paragraph(f"{row.Extract.sub_total}", cell_style),
-            Paragraph(ar(row.Extract.unit_number), cell_style),
-            Paragraph(ar(row.Extract.job_title), cell_style),
+            Paragraph(ar(row.Extract.unit_number or "-"), cell_style),
+            Paragraph(ar(row.Extract.job_title or "-"), cell_style),
             Paragraph(ar(row.contractor_name or "-"), cell_style),
             Paragraph(ar(row.project_name or "-"), cell_style),
             Paragraph(f"{row.Extract.id}", cell_style),

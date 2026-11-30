@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request, Depends, HTTPException, UploadFile, File, status
 from sqlalchemy import func
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from sqlalchemy.orm import Session
 from app.models.users_model import User
 from app.core.auth import validate_user
@@ -64,6 +64,11 @@ def add_contractor(request: Request, payload: AddContractor, db: Session = Depen
         )
         db.add(new_contractor)
         db.commit()
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT)
+
     except SQLAlchemyError:
         db.rollback()
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
@@ -164,6 +169,11 @@ def add_project(request: Request, payload: AddProject, db: Session = Depends(get
         )
         db.add(new_project)
         db.commit()
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT)
+
     except SQLAlchemyError:
         db.rollback()
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)

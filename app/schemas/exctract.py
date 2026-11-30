@@ -34,11 +34,10 @@ class AddExtractCategories(BaseModel):
 
 class AddExtract(BaseModel):
     project_id: int
-    contract: str
-    unit_number: str
+    unit_number: str = None
     contractor_id: int
     customer_name: str = None
-    job_title: str
+    job_title: str = None
     categories: List[AddExtractCategory]
     taxes: List[AddExtractTax]
     deductions: List[AddExtractDeduction]
@@ -61,8 +60,7 @@ class UpdateAccounting(BaseModel):
 
 class EditExtractHeaders(BaseModel):
     project_id: int = None
-    contract: str
-    unit_number: str
+    unit_number: str = None
     contractor_id: int = None
-    customer_name: str
-    job_title: str
+    customer_name: str = None
+    job_title: str = None

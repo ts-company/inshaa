@@ -232,7 +232,6 @@ def get_details(request: Request, ext_id: int, query: str, db: Session = Depends
             "project_id": extract.project_id,
             "project_name": project.name if project is not None else None,
             "project_code": project.code if project is not None else None,
-            "contract": extract.contract,
             "unit_number": extract.unit_number,
             "contractor_id": extract.contractor_id,
             "contractor_name": contractor.name if contractor is not None else None,
@@ -348,7 +347,6 @@ def get_hist_details(request: Request, history_id: int, query: str, db: Session 
             "id": extract.id,
             "project_name": extract.project_name,
             "project_code": extract.project_code,
-            "contract": extract.contract,
             "unit_number": extract.unit_number,
             "contractor_name": extract.contractor_name,
             "contractor_code": extract.contractor_code,
@@ -435,7 +433,6 @@ def add_extracts(request: Request, payload: AddExtract, db: Session = Depends(ge
             created_by=user_id,
             created_at=datetime.now(timezone.utc),
             project_id=project.id,
-            contract=payload.contract,
             unit_number=payload.unit_number,
             contractor_id=contractor.id,
             customer_name=payload.customer_name,
@@ -550,7 +547,6 @@ def add_extracts(request: Request, ext_id: int, db: Session = Depends(get_db)):
             created_by=user_id,
             created_at=datetime.now(timezone.utc),
             project_id=extract.project_id,
-            contract=extract.contract,
             unit_number=extract.unit_number,
             contractor_id=extract.contractor_id,
             customer_name=extract.customer_name,
@@ -673,7 +669,6 @@ def add_cat(request: Request, ext_id: int, payload:AddExtractCategories, db: Ses
             updated_by=user_id,
             project_name=project.name if project is not None else None,
             project_code=project.code if project is not None else None,
-            contract=extract.contract,
             unit_number=extract.unit_number,
             contractor_name=contractor.name if contractor is not None else None,
             contractor_code=contractor.code if contractor is not None else None,
@@ -787,16 +782,19 @@ def add_cat(request: Request, ext_id: int, payload: EditExtractHeaders, db: Sess
             if not permission:
                 raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
 
-    project = db.query(Project).filter(Project.id == payload.project_id).first()
-    contractor = db.query(Contractor).filter(Contractor.id == payload.contractor_id).first()
-    if not project or not contractor:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contractor or project not found")
+    if payload.project_id is not None:
+        project = db.query(Project).filter(Project.id == payload.project_id).first()
+        if not project:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
+    if payload.contractor_id is not None:
+        contractor = db.query(Contractor).filter(Contractor.id == payload.contractor_id).first()
+        if not contractor:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contractor not found")
 
     try:
-        extract.project_id = project.id
-        extract.contract = payload.contract
+        extract.project_id = payload.project_id
         extract.unit_number = payload.unit_number
-        extract.contractor_id = contractor.id
+        extract.contractor_id = payload.contractor_id
         extract.customer_name = payload.customer_name
         extract.job_title = payload.job_title
         db.commit()
@@ -883,7 +881,6 @@ def add_tax(request: Request, ext_id: int, payload: UpdateAccounting, db: Sessio
         updated_by=user_id,
         project_name=project.name if project is not None else None,
         project_code=project.code if project is not None else None,
-        contract=extract.contract,
         unit_number=extract.unit_number,
         contractor_name=contractor.name if contractor is not None else None,
         contractor_code=contractor.code if contractor is not None else None,

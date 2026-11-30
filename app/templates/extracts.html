@@ -526,6 +526,17 @@ h1, h2, h3 { font-weight: 700; }
 
 .modal-card--wide { width: min(760px, 100%); }
 
+#codes-modal .modal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+}
+
+#codes-modal .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .modal-header {
   display: flex;
   align-items: center;
@@ -1066,12 +1077,34 @@ h1, h2, h3 { font-weight: 700; }
 }
 
 @media (max-width: 760px) {
-  main { padding: 32px 18px 64px; overflow-x: hidden; }
+  main { padding: 28px 18px 48px; overflow-x: hidden; }
+  .page-head { margin-bottom: 24px; }
   .page-head h1 { font-size: 32px; }
+  .code-management-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .code-management-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
   .code-add-form { grid-template-columns: 1fr; }
   .code-add-form .btn { width: 100%; }
-  .tabs-nav { gap: 8px; margin-bottom: 28px; }
-  .tab-btn { flex: 1; margin-right: 0; padding: 12px 8px; font-size: 17px; }
+  .tabs-nav { gap: 0; margin-bottom: 24px; }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    margin-right: 0;
+    padding: 10px 6px;
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
   .field-row, .field-row-3, .field-row-4, .field-row-5 { grid-template-columns: 1fr; }
   .add-extract-form,
   .field-row,
@@ -1103,6 +1136,10 @@ h1, h2, h3 { font-weight: 700; }
   .form-actions .btn { width: 100%; text-align: center; }
   .form-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .extracts-actions { flex-wrap: wrap; }
+  .extracts-actions .btn { min-height: 44px; }
+  .search-row-input input { min-height: 44px; font-size: 16px; }
+  .search-row-add-btn,
+  .search-row-remove-btn { min-height: 40px; }
   .extracts-table thead { display: none; }
   .extracts-table, .extracts-table tbody, .extracts-table tr, .extracts-table td {
     display: block;
@@ -1112,7 +1149,9 @@ h1, h2, h3 { font-weight: 700; }
     margin-bottom: 12px;
     padding: 10px 12px;
     border: 1px solid var(--line);
+    border-radius: 8px;
     background: var(--white);
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.06);
   }
   .extracts-table tbody td {
     display: flex;
@@ -1121,6 +1160,7 @@ h1, h2, h3 { font-weight: 700; }
     gap: 12px;
     border-bottom: 1px solid var(--line-strong);
     padding: 9px 0;
+    line-height: 1.4;
     text-align: right !important;
     overflow-wrap: anywhere;
   }
@@ -1137,9 +1177,11 @@ h1, h2, h3 { font-weight: 700; }
 }
 
 @media (max-width: 420px) {
-  main { padding-right: 14px; padding-left: 14px; }
+  main { padding: 24px 14px 40px; }
   .header-inner { padding-right: 14px; padding-left: 14px; }
   .page-back { padding-right: 12px; padding-left: 10px; font-size: 13px; }
+  .page-head h1 { font-size: 28px; }
+  .tab-btn { font-size: 15px; }
   .search-filter-header .btn { padding: 9px 14px; }
 }
 </style>
@@ -1394,8 +1436,8 @@ h1, h2, h3 { font-weight: 700; }
             <td data-label="رقم المستخلص">{{ e.id }}</td>
             <td class="extract-project" data-label="اسم المشروع">{{ e.project_name if e.project_name else "—" }}</td>
             <td data-label="كود المشروع">{{ e.project_code if e.project_code else "—" }}</td>
-            <td data-label="رقم الوحدة">{{ e.unit_number }}</td>
-            <td data-label="نوع العمل">{{ e.job_title }}</td>
+            <td data-label="رقم الوحدة">{{ e.unit_number if e.unit_number else "—" }}</td>
+            <td data-label="نوع العمل">{{ e.job_title if e.job_title else "—" }}</td>
             <td class="extract-contractor" data-label="اسم المقاول">{{ e.contractor_name if e.contractor_name else "—" }}</td>
             <td data-label="كود المقاول">{{ e.contractor_code if e.contractor_code else "—" }}</td>
             <td data-label="اسم العميل">{{ e.customer_name if e.customer_name else "—" }}</td>
@@ -1420,7 +1462,7 @@ h1, h2, h3 { font-weight: 700; }
 
   <section class="tab-panel" id="tab-panel-add" role="tabpanel" aria-labelledby="tab-btn-add">
     <form class="add-extract-form" id="add-extract-form" novalidate>
-      <div class="field-row-3">
+      <div class="field-row">
         <div class="code-picker-field">
           <label id="project-picker-label">اسم المشروع</label>
           <div class="code-picker" data-code-picker="projects">
@@ -1435,17 +1477,6 @@ h1, h2, h3 { font-weight: 700; }
             </div>
           </div>
         </div>
-        <label>
-          العقد
-          <input type="text" name="contract" id="contract" required>
-        </label>
-        <label>
-          رقم الوحدة
-          <input type="text" name="unit_number" id="unit-number" required>
-        </label>
-      </div>
-
-      <div class="field-row-3">
         <div class="code-picker-field">
           <label id="contractor-picker-label">اسم المقاول</label>
           <div class="code-picker" data-code-picker="contractors">
@@ -1460,9 +1491,16 @@ h1, h2, h3 { font-weight: 700; }
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="field-row-3">
         <label>
-          نوع العمل
-          <input type="text" name="job_title" id="job-title" required>
+          <span>رقم الوحدة <span class="field-optional">(اختياري)</span></span>
+          <input type="text" name="unit_number" id="unit-number">
+        </label>
+        <label>
+          <span>نوع العمل <span class="field-optional">(اختياري)</span></span>
+          <input type="text" name="job_title" id="job-title">
         </label>
         <label>
           <span>اسم العميل <span class="field-optional">(اختياري)</span></span>
@@ -1991,7 +2029,11 @@ async function codesRequest(path, options = {}) {
     credentials: 'include',
     ...options,
   });
-  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(`Request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   return response;
 }
 
@@ -2288,7 +2330,11 @@ codeAddForm.addEventListener('submit', async (event) => {
     await loadCodeRows();
     showCodesMessage('');
   } catch (error) {
-    showCodesMessage(`تعذرت إضافة العنصر. ${error.message}`, true);
+    if (error.status === 409) {
+      showCodesMessage('هذا الكود مستخدم بالفعل. يرجى إدخال كود مختلف.', true);
+    } else {
+      showCodesMessage(`تعذرت إضافة العنصر. ${error.message}`, true);
+    }
   } finally {
     submitButton.disabled = false;
   }
@@ -2914,7 +2960,6 @@ addForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const projectId = document.getElementById('project-id').value;
-  const contract = document.getElementById('contract').value.trim();
   const unitNumber = document.getElementById('unit-number').value.trim();
   const contractorId = document.getElementById('contractor-id').value;
   const customerName = document.getElementById('customer-name').value.trim();
@@ -2930,8 +2975,8 @@ addForm.addEventListener('submit', async (e) => {
   const deductions = collectDeductions(deductionsList);
   const payments = collectFlatEntries(paymentsList, 'details', 'amount');
 
-  if (!projectId || !contract || !unitNumber || !contractorId || !jobTitle) {
-    showAddMessage('يجب اختيار المشروع والمقاول من القائمتين وإدخال العقد ورقم الوحدة وعنوان الوظيفة.', 'error');
+  if (!projectId || !contractorId) {
+    showAddMessage('يجب اختيار المشروع والمقاول من القائمتين.', 'error');
     return;
   }
   if (
@@ -2948,11 +2993,10 @@ addForm.addEventListener('submit', async (e) => {
 
   const payload = {
     project_id: Number(projectId),
-    contract: contract,
-    unit_number: unitNumber,
+    unit_number: unitNumber || null,
     contractor_id: Number(contractorId),
     customer_name: customerName || null,
-    job_title: jobTitle,
+    job_title: jobTitle || null,
     categories,
     taxes,
     deductions,
