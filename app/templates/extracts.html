@@ -2247,10 +2247,8 @@ function initializeCodePicker(type, toggleId, idInputId) {
   document.addEventListener('click', (event) => {
     if (!container.contains(event.target)) closeCodePicker(picker);
   });
-  container.addEventListener('focusout', () => {
-    window.setTimeout(() => {
-      if (!container.contains(document.activeElement)) closeCodePicker(picker);
-    }, 0);
+  document.addEventListener('focusin', (event) => {
+    if (!container.contains(event.target)) closeCodePicker(picker);
   });
 
   return picker;
