@@ -116,6 +116,9 @@ def is_valid_image(upload_file) -> bool:
 def format_rate(rate):
     return f"{round(float(rate) * 100, 2):g}"
 
+def format_number(num):
+    return f"{num:,}"
+
 def ar(text) -> str:
     if text is None:
         return ""
@@ -307,40 +310,40 @@ def generate_extract_pdf(extract, project_name, contractor_name, type, categorie
     detail_data = []
 
     detail_data.append([
-        Paragraph(f"{extract.sub_total}", totals_value_style),
+        Paragraph(f"{format_number(extract.sub_total)}", totals_value_style),
         Paragraph("", totals_value_style),
         Paragraph(ar_wrap("اجمالي المستخلص", "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
     ])
 
     for t in taxes:
         detail_data.append([
-            Paragraph(f"{round(t.rate * extract.sub_total, 2)}", totals_value_style),
+            Paragraph(f"{format_number(round(t.rate * extract.sub_total, 2))}", totals_value_style),
             Paragraph(f"{format_rate(t.rate)}%", totals_value_style),
             Paragraph(ar_wrap(t.title, "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
         ])
 
     for d in dedutions:
         detail_data.append([
-            Paragraph(f"{d.amount if d.amount is not None else round(d.rate*extract.sub_total, 2)}" , totals_value_style),
+            Paragraph(f"{format_number(d.amount) if d.amount is not None else format_number(round(d.rate*extract.sub_total, 2))}" , totals_value_style),
             Paragraph(f"{format_rate(d.rate)}%" if d.rate is not None else "" , totals_value_style),
             Paragraph(ar_wrap(d.title, "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
         ])
 
     for p in payments:
         detail_data.append([
-            Paragraph(f"{p.amount}", totals_value_style),
+            Paragraph(f"{format_number(p.amount)}", totals_value_style),
             Paragraph("", totals_value_style),
             Paragraph(ar_wrap(p.details, "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
         ])
 
     detail_data.append([
-        Paragraph(f"{extract.total_payments + extract.total_deductions + extract.total_taxes}", totals_value_style),
+        Paragraph(f"{format_number(extract.total_payments + extract.total_deductions + extract.total_taxes)}", totals_value_style),
         Paragraph("", totals_value_style),
         Paragraph(ar_wrap("اجمالي الاستقطاعات", "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
     ])
 
     detail_data.append([
-        Paragraph(f"{extract.total}", totals_value_style),
+        Paragraph(f"{format_number(extract.total)}", totals_value_style),
         Paragraph("", totals_value_style),
         Paragraph(ar_wrap("صافي المستخلص", "Arabic-Bold", 9, max_width=detail_title_width - 12), totals_label_style),
     ])
@@ -417,22 +420,21 @@ def generate_summary_pdf(extracts) -> BytesIO:
     story.append(header_table)
     story.append(Spacer(1, 16))
 
-    headers = ["الصافي", "الاجمالي", "رقم الوحدة", "نوع العمل", "اسم المقاول", "اسم المشروع", "ID"]
+    headers = ["الصافي", "الاجمالي", "رقم الوحدة", "نوع العمل", "اسم المقاول", "اسم المشروع"]
     table_data = [[Paragraph(ar(h), header_style) for h in headers]]
 
     for row in extracts:
         table_data.append([
-            Paragraph(f"{row.Extract.total}", cell_style),
-            Paragraph(f"{row.Extract.sub_total}", cell_style),
+            Paragraph(f"{format_number(row.Extract.total)}", cell_style),
+            Paragraph(f"{format_number(row.Extract.sub_total)}", cell_style),
             Paragraph(ar(row.Extract.unit_number or "-"), cell_style),
             Paragraph(ar(row.Extract.job_title or "-"), cell_style),
             Paragraph(ar(row.contractor_name or "-"), cell_style),
-            Paragraph(ar(row.project_name or "-"), cell_style),
-            Paragraph(f"{row.Extract.id}", cell_style),
+            Paragraph(ar(row.project_name or "-"), cell_style)
         ])
 
     # relative column widths (cm), scaled to fill the page width exactly
-    base = [2.5, 2.5, 2, 4, 3, 3, 1.5]
+    base = [2.5, 2.5, 2, 3, 5, 3]
     scale = doc.width / (sum(base) * cm)
     col_widths = [w * cm * scale for w in base]
 
