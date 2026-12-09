@@ -359,12 +359,13 @@ def generate_extract_pdf(extract, project_name, contractor_name, type, categorie
     sign_style = ParagraphStyle(
         "sign_ar", parent=normal_style, alignment=TA_CENTER
     )
-    signature_col_width = 6.5 * cm
+    signature_col_width = 5 * cm
     signature_table = Table(
         [[
-            Paragraph(ar("مدير حسابات"), sign_style),  # leftmost
-            Paragraph(ar("مهندس موقع"), sign_style),  # middle
-            Paragraph(ar("مدير المشروع"), sign_style),  # rightmost
+            Paragraph(ar("مدير حسابات"), sign_style),
+            Paragraph(ar("مهندس موقع"), sign_style),
+            Paragraph(ar("مدير المشروع"), sign_style),
+            Paragraph("QS", sign_style),
         ]],
         colWidths=[signature_col_width, signature_col_width, signature_col_width],
         hAlign="CENTER",
