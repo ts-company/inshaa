@@ -1085,12 +1085,6 @@ def get_projects(request: Request, db: Session = Depends(get_db)):
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
 
-    if user.role != "super_admin":
-        permission = db.query(Permission).filter(Permission.user_id == user_id,
-                                                 Permission.type == "manage dashboards").first()
-        if not permission:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
-
     dashboards = db.query(Dashboard).order_by(Dashboard.uploaded_at.desc()).all()
 
     return [
@@ -1110,12 +1104,6 @@ def get_project_details(request: Request, dashboard_id: int, db: Session = Depen
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
-
-    if user.role != "super_admin":
-        permission = db.query(Permission).filter(Permission.user_id == user_id,
-                                                 Permission.type == "manage dashboards").first()
-        if not permission:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
 
     dashboard_result = db.query(Dashboard, User).outerjoin(User, User.id == Dashboard.last_edited).filter(Dashboard.id == dashboard_id).first()
     dashboard, last_editor = dashboard_result
